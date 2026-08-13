@@ -1,2 +1,0 @@
-[     474ms] [LOG] 2222 true {status: 0, err_info: , data: {"custom_color":"#474751"}} {custom_color: #474751} JSHandle@node @ https://yzf.qq.com/xv/web/static/chat_sdk/yzf_chat.min.js:0
-[   10660ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap:0

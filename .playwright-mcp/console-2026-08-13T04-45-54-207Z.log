@@ -1,9 +1,0 @@
-[      20ms] TypeError: Cannot read properties of undefined (reading '4562')
-    at isDone (http://127.0.0.1:8734/ctfshow-tracker.user.js:24:47)
-    at ensureChip (http://127.0.0.1:8734/ctfshow-tracker.user.js:102:39)
-    at Array.forEach (<anonymous>)
-    at renderAll (http://127.0.0.1:8734/ctfshow-tracker.user.js:140:10)
-    at boot (http://127.0.0.1:8734/ctfshow-tracker.user.js:159:5)
-    at http://127.0.0.1:8734/ctfshow-tracker.user.js:169:22
-    at http://127.0.0.1:8734/ctfshow-tracker.user.js:171:3
-[      72ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8734/favicon.ico:0
