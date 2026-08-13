@@ -4,7 +4,9 @@
 
 1. 浏览器装 **Tampermonkey**（Chrome / Edge / Firefox 均支持）：
    - Edge/Chrome 应用商店搜索 "Tampermonkey"，点安装。
-2. 打开 Tampermonkey 面板 → **管理面板 / Dashboard** → **工具 / Utilities** 标签 → 在 **Import from file** 选择 `ctfshow-tracker.user.js` 导入；或点 **新建脚本 / Create a new script**，把文件内容整个粘贴进去保存。
+2. 安装脚本二选一：
+   - **在线安装**：打开 <https://github.com/ZZY2357/ctfshow-tracker/raw/main/ctfshow-tracker.user.js>，Tampermonkey 会自动弹出安装确认（已配置自动升级，后续拉新版本无需手动）。
+   - **手动导入**：Tampermonkey 面板 → 管理面板 → 工具 → Import from file 选 `ctfshow-tracker.user.js`；或新建脚本把文件内容粘贴保存。
 3. 打开 <https://ctf.show/challenges>，页面右上角出现"我的打卡"面板即成功。
 
 ## 使用
