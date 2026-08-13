@@ -3,10 +3,12 @@
 // @namespace    local.ctfshow-tracker
 // @version      0.1.0
 // @description  在本地记录“我”做过哪些 ctf.show 题目：卡片右下角打卡、三态过滤、弹窗内标记。数据只存本机 localStorage，与账号已解状态无关。
-// @author       you
+// @author       ZZY2357
 // @match        https://ctf.show/challenges*
 // @run-at       document-end
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/ZZY2357/ctfshow-tracker/main/ctfshow-tracker.user.js
+// @downloadURL  https://raw.githubusercontent.com/ZZY2357/ctfshow-tracker/main/ctfshow-tracker.user.js
 // ==/UserScript==
 
 (function () {
