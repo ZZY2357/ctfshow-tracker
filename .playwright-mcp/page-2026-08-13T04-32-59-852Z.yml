@@ -1,0 +1,299 @@
+- generic [ref=f9e1]:
+  - navigation [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - link [ref=f9e4] [cursor=pointer]:
+        - /url: /
+        - img "ctf.show" [ref=f9e5]
+      - generic [ref=f9e6]:
+        - list [ref=f9e7]:
+          - listitem [ref=f9e8]:
+            - link "VIP" [ref=f9e9] [cursor=pointer]:
+              - /url: https://vip.ctf.show
+          - listitem [ref=f9e10]:
+            - link "通关名单" [ref=f9e11] [cursor=pointer]:
+              - /url: /winner
+          - listitem [ref=f9e12]:
+            - link "WEB课程" [ref=f9e13] [cursor=pointer]:
+              - /url: https://ctf-show.feishu.cn/docx/Ek2Ld95t6oRFTHx6sN6cHXpgnHg
+          - listitem [ref=f9e14]:
+            - link "PWN课程" [ref=f9e15] [cursor=pointer]:
+              - /url: https://ysynrh77rj.feishu.cn/docx/F2ajdTLZfoYDl7xnwK4cgMOjnze
+          - listitem [ref=f9e16]:
+            - link "官方QQ群" [ref=f9e17] [cursor=pointer]:
+              - /url: https://www.bilibili.com/opus/962212230746603523
+          - listitem [ref=f9e18]:
+            - link "赛事中心" [ref=f9e19] [cursor=pointer]:
+              - /url: /competitions
+          - listitem [ref=f9e20]:
+            - link "积分榜" [ref=f9e21] [cursor=pointer]:
+              - /url: /scoreboard
+          - listitem [ref=f9e22]:
+            - link "进入靶场" [ref=f9e23] [cursor=pointer]:
+              - /url: /challenges
+        - list [ref=f9e24]:
+          - listitem [ref=f9e25]:
+            - link " 个人中心" [ref=f9e26] [cursor=pointer]:
+              - /url: /user
+              - generic: 
+              - generic [ref=f9e27]:
+                - generic [ref=f9e28]: 
+                - text: 个人中心
+          - listitem [ref=f9e29]:
+            - link " 设置" [ref=f9e30] [cursor=pointer]:
+              - /url: /settings
+              - generic: 
+              - generic [ref=f9e31]:
+                - generic [ref=f9e32]: 
+                - text: 设置
+          - listitem [ref=f9e33]:
+            - link "" [ref=f9e34] [cursor=pointer]:
+              - /url: /logout
+  - main [ref=f9e37]:
+    - heading "Challenges" [level=1] [ref=f9e40]
+    - generic [ref=f9e42]:
+      - generic [ref=f9e65]:
+        - tab "__Web应用安全与防护" [ref=f9e66] [cursor=pointer]
+        - tab "_DSBCTF_单身杯" [ref=f9e67] [cursor=pointer]
+        - tab "_XGCTF_西瓜杯" [ref=f9e68] [cursor=pointer]
+        - tab "_元旦水友赛" [ref=f9e69] [cursor=pointer]
+        - tab "_新手必刷_菜狗杯" [ref=f9e70] [cursor=pointer]
+        - tab "_萌新" [ref=f9e71] [cursor=pointer]
+        - tab "AWDP攻击题目" [ref=f9e72] [cursor=pointer]
+        - tab "CCIT" [ref=f9e73] [cursor=pointer]
+        - tab "CISCN国赛" [ref=f9e74] [cursor=pointer]
+        - tab "CRYPTO" [ref=f9e75] [cursor=pointer]
+        - tab "CTF部分" [ref=f9e76] [cursor=pointer]
+        - tab "MISC" [ref=f9e77] [cursor=pointer]
+        - tab "MISC入门" [ref=f9e78] [cursor=pointer]
+        - tab "PWN" [ref=f9e79] [cursor=pointer]
+        - tab "PWN入门" [ref=f9e80] [cursor=pointer]
+        - tab "REVERSE" [ref=f9e81] [cursor=pointer]
+        - tab "VIP题目限免" [ref=f9e82] [cursor=pointer]
+        - tab "WEB" [ref=f9e83] [cursor=pointer]
+        - tab "WEB入门" [ref=f9e84] [cursor=pointer]
+        - tab "每周大挑战" [ref=f9e85] [cursor=pointer]
+        - tab "电子取证" [ref=f9e86] [cursor=pointer]
+        - tab "网络迷踪" [ref=f9e87] [cursor=pointer]
+        - tab "群友挑战" [ref=f9e88] [cursor=pointer]
+        - tab "阿狸专区" [ref=f9e89] [cursor=pointer]
+      - generic [ref=f9e44]:
+        - dialog [ref=f9e261]:
+          - document:
+            - generic [ref=f9e263]:
+              - generic [ref=f9e264]:
+                - button "Close" [ref=f9e265] [cursor=pointer]
+                - list [ref=f9e266]:
+                  - listitem [ref=f9e267]:
+                    - link "题目" [ref=f9e268] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f9e269]:
+                    - link "WriteUp" [ref=f9e270] [cursor=pointer]:
+                      - /url: /writeups?challenge=4562
+                  - listitem [ref=f9e271]:
+                    - link "解题榜" [ref=f9e272] [cursor=pointer]:
+                      - /url: javascript:void(0);
+              - tabpanel [ref=f9e275]:
+                - heading "Base64编码隐藏" [level=2] [ref=f9e276]
+                - heading "100" [level=3] [ref=f9e277]
+                - generic [ref=f9e278]:
+                  - paragraph [ref=f9e279]:
+                    - strong [ref=f9e280]: "本系列题目FLAG格式固定为CTF{xxxxxx}"
+                  - paragraph [ref=f9e281]:
+                    - strong [ref=f9e282]: 适合纯新手入门使用，难度极低。
+                  - generic [ref=f9e286]:
+                    - heading "靶场信息" [level=5] [ref=f9e287]
+                    - button "启动靶场环境" [ref=f9e288] [cursor=pointer]
+                - generic [ref=f9e289]:
+                  - textbox "Flag" [ref=f9e291]: test_wrong_flag_xyz
+                  - button "Submit" [active] [ref=f9e293] [cursor=pointer]
+                - alert [ref=f9e297]:
+                  - strong [ref=f9e298]: You already solved this
+        - text: 
+        - generic [ref=f9e90]:
+          - generic [ref=f9e91]:
+            - heading "第一章" [level=3] [ref=f9e93]
+            - generic [ref=f9e95]:
+              - button [ref=f9e97] [cursor=pointer]:
+                - generic [ref=f9e98]:
+                  - paragraph [ref=f9e99]: Base64编码隐藏
+                  - text: "100"
+              - button [ref=f9e101] [cursor=pointer]:
+                - generic [ref=f9e102]:
+                  - paragraph [ref=f9e103]: HTTP头注入
+                  - text: "100"
+              - button [ref=f9e105] [cursor=pointer]:
+                - generic [ref=f9e106]:
+                  - paragraph [ref=f9e107]: Base64多层嵌套解码
+                  - text: "100"
+              - button [ref=f9e109] [cursor=pointer]:
+                - generic [ref=f9e110]:
+                  - paragraph [ref=f9e111]: HTTPS中间人攻击
+                  - text: "100"
+              - button [ref=f9e113] [cursor=pointer]:
+                - generic [ref=f9e114]:
+                  - paragraph [ref=f9e115]: Cookie伪造
+                  - text: "100"
+          - generic [ref=f9e116]:
+            - heading "第二章" [level=3] [ref=f9e118]
+            - generic [ref=f9e120]:
+              - button [ref=f9e122] [cursor=pointer]:
+                - generic [ref=f9e123]:
+                  - paragraph [ref=f9e124]: 一句话木马变形
+                  - text: "100"
+              - button [ref=f9e126] [cursor=pointer]:
+                - generic [ref=f9e127]:
+                  - paragraph [ref=f9e128]: 反弹shell构造
+                  - text: "100"
+              - button [ref=f9e130] [cursor=pointer]:
+                - generic [ref=f9e131]:
+                  - paragraph [ref=f9e132]: 管道符绕过过滤
+                  - text: "100"
+              - button [ref=f9e134] [cursor=pointer]:
+                - generic [ref=f9e135]:
+                  - paragraph [ref=f9e136]: 无字母数字代码执行
+                  - text: "100"
+              - button [ref=f9e138] [cursor=pointer]:
+                - generic [ref=f9e139]:
+                  - paragraph [ref=f9e140]: 无字母数字命令执行
+                  - text: "100"
+          - generic [ref=f9e141]:
+            - heading "第三章" [level=3] [ref=f9e143]
+            - generic [ref=f9e145]:
+              - button [ref=f9e147] [cursor=pointer]:
+                - generic [ref=f9e148]:
+                  - paragraph [ref=f9e149]: 日志文件包含
+                  - text: "100"
+              - button [ref=f9e151] [cursor=pointer]:
+                - generic [ref=f9e152]:
+                  - paragraph [ref=f9e153]: php://filter读取源码
+                  - text: "100"
+              - button [ref=f9e155] [cursor=pointer]:
+                - generic [ref=f9e156]:
+                  - paragraph [ref=f9e157]: 远程文件包含（RFI）
+                  - text: "100"
+              - button [ref=f9e159] [cursor=pointer]:
+                - generic [ref=f9e160]:
+                  - paragraph [ref=f9e161]: 路径遍历突破
+                  - text: "100"
+              - button [ref=f9e163] [cursor=pointer]:
+                - generic [ref=f9e164]:
+                  - paragraph [ref=f9e165]: 临时文件包含
+                  - text: "100"
+          - generic [ref=f9e166]:
+            - heading "第四章" [level=3] [ref=f9e168]
+            - generic [ref=f9e170]:
+              - button [ref=f9e172] [cursor=pointer]:
+                - generic [ref=f9e173]:
+                  - paragraph [ref=f9e174]: Session固定攻击
+                  - text: "100"
+              - button [ref=f9e176] [cursor=pointer]:
+                - generic [ref=f9e177]:
+                  - paragraph [ref=f9e178]: JWT令牌伪造
+                  - text: "100"
+              - button [ref=f9e180] [cursor=pointer]:
+                - generic [ref=f9e181]:
+                  - paragraph [ref=f9e182]: Flask_Session伪造
+                  - text: "100"
+              - button [ref=f9e184] [cursor=pointer]:
+                - generic [ref=f9e185]:
+                  - paragraph [ref=f9e186]: 弱口令爆破
+                  - text: "100"
+          - generic [ref=f9e187]:
+            - heading "第五章" [level=3] [ref=f9e189]
+            - generic [ref=f9e191]:
+              - button [ref=f9e193] [cursor=pointer]:
+                - generic [ref=f9e194]:
+                  - paragraph [ref=f9e195]: 联合查询注入
+                  - text: "100"
+              - button [ref=f9e197] [cursor=pointer]:
+                - generic [ref=f9e198]:
+                  - paragraph [ref=f9e199]: 布尔盲注爆破
+                  - text: "100"
+              - button [ref=f9e201] [cursor=pointer]:
+                - generic [ref=f9e202]:
+                  - paragraph [ref=f9e203]: 堆叠注入写Shell
+                  - text: "100"
+              - button [ref=f9e205] [cursor=pointer]:
+                - generic [ref=f9e206]:
+                  - paragraph [ref=f9e207]: WAF绕过
+                  - text: "100"
+          - generic [ref=f9e208]:
+            - heading "第六章" [level=3] [ref=f9e210]
+            - generic [ref=f9e212]:
+              - button [ref=f9e214] [cursor=pointer]:
+                - generic [ref=f9e215]:
+                  - paragraph [ref=f9e216]: 混合型XSS
+                  - text: "100"
+              - button [ref=f9e218] [cursor=pointer]:
+                - generic [ref=f9e219]:
+                  - paragraph [ref=f9e220]: 编码绕过XSS过滤
+                  - text: "100"
+          - generic [ref=f9e221]:
+            - heading "第七章" [level=3] [ref=f9e223]
+            - generic [ref=f9e225]:
+              - button [ref=f9e227] [cursor=pointer]:
+                - generic [ref=f9e228]:
+                  - paragraph [ref=f9e229]: 请求伪造漏洞_CSRF
+                  - text: "100"
+              - button [ref=f9e231] [cursor=pointer]:
+                - generic [ref=f9e232]:
+                  - paragraph [ref=f9e233]: SSRF绕过
+                  - text: "100"
+              - button [ref=f9e235] [cursor=pointer]:
+                - generic [ref=f9e236]:
+                  - paragraph [ref=f9e237]: SSRF打Redis
+                  - text: "100"
+          - generic [ref=f9e238]:
+            - heading "第八章" [level=3] [ref=f9e240]
+            - generic [ref=f9e242]:
+              - button [ref=f9e244] [cursor=pointer]:
+                - generic [ref=f9e245]:
+                  - paragraph [ref=f9e246]: 绕过MIME检测上传webshell
+                  - text: "100"
+              - button [ref=f9e248] [cursor=pointer]:
+                - generic [ref=f9e249]:
+                  - paragraph [ref=f9e250]: htaccess攻击
+                  - text: "100"
+              - button [ref=f9e252] [cursor=pointer]:
+                - generic [ref=f9e253]:
+                  - paragraph [ref=f9e254]: Exif注释包含恶意代码
+                  - text: "100"
+  - contentinfo [ref=f9e49]:
+    - generic [ref=f9e50]:
+      - link "会员账号使用规范" [ref=f9e51] [cursor=pointer]:
+        - /url: https://www.ctf.show/against
+      - text: "|"
+      - link "Powered by CTFd" [ref=f9e52] [cursor=pointer]:
+        - /url: https://ctfd.io
+      - text: "|"
+      - link "陕ICP备20010271号-2" [ref=f9e53] [cursor=pointer]:
+        - /url: http://beian.miit.gov.cn/
+      - text: "|"
+      - link "陕公网安备 61040202000507号" [ref=f9e54] [cursor=pointer]:
+        - /url: http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61040202000507
+      - text: "|"
+      - link "版权：ctf.show" [ref=f9e55] [cursor=pointer]:
+        - /url: https://www.ctf.show
+      - text: "|"
+      - link "论坛：bbs.ctf.show" [ref=f9e56] [cursor=pointer]:
+        - /url: https://bbs.ctf.show
+      - text: "|"
+      - link "友链：CTFhub" [ref=f9e57] [cursor=pointer]:
+        - /url: https://www.ctfhub.com
+      - text: "|"
+      - link "攻防世界" [ref=f9e58] [cursor=pointer]:
+        - /url: https://adworld.xctf.org.cn/
+  - link "联系客服" [ref=f9e256] [cursor=pointer]:
+    - /url: javascript:;
+  - iframe [ref=f9e260]:
+    - generic [ref=f12e2]:
+      - generic [ref=f12e4]:
+        - generic [ref=f12e5]: 安全验证
+        - generic: 返回
+      - generic:
+        - option
+      - generic [ref=f12e14]:
+        - generic [ref=f12e15]: 拖动下方滑块完成拼图
+        - generic [ref=f12e22]:
+          - img "feedback" [ref=f12e25] [cursor=pointer]
+          - img "refresh" [ref=f12e28] [cursor=pointer]

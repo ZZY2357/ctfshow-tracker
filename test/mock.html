@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>ctf.show mock — 验证用（结构与线上一致，来自 HANDOFF 实测）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:#f4f5f7; }
+  .navbar { height:56px; background:#222; color:#fff; display:flex; align-items:center; padding:0 20px; }
+  .tabs { display:flex; gap:8px; padding:10px 16px; background:#fff; border-bottom:1px solid #ddd; overflow-x:auto; }
+  .tabs button { padding:4px 10px; border:1px solid #ccc; border-radius:4px; background:#fff; cursor:pointer; }
+  .tabs button.on { background:#337ab7; color:#fff; }
+  .container { max-width:1200px; margin:0 auto; padding:16px; }
+  .challenge-button {
+    width:100%; min-height:88px; border:1px solid #d5d8dc; border-radius:8px; background:#fff;
+    padding:10px; cursor:pointer; text-align:left;
+  }
+  .challenge-button:hover { border-color:#337ab7; }
+  .challenge-button.challenge-solved { background:#e8f5e9; }
+  .challenge-button p { margin:0 0 6px; font-size:14px; color:#333; }
+  .challenge-points { font-size:13px; color:#999; }
+  .testbar { position:fixed; bottom:12px; right:12px; display:flex; flex-direction:column; gap:6px; z-index:100; }
+  .testbar button { padding:8px 12px; border:1px solid #999; border-radius:6px; background:#ffd; cursor:pointer; }
+  /* 弹窗 */
+  #challenge-window { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:1000; }
+  #challenge-window .modal-content { width:560px; max-height:80vh; overflow:auto; background:#fff; border-radius:8px; padding:16px; }
+  #challenge-window .close { float:right; border:none; background:none; font-size:20px; cursor:pointer; }
+  #challenge-window .nav-tabs { display:flex; gap:12px; border-bottom:1px solid #eee; padding-bottom:8px; margin-bottom:12px; }
+  #challenge-window .challenge-title { margin:0; }
+  #challenge-window .challenge-score { color:#e74c3c; font-size:18px; }
+  #challenge-window .submit-row { display:flex; gap:8px; margin-top:14px; align-items:center; }
+  #challenge-window .challenge-input { flex:1; padding:6px 10px; border:1px solid #ccc; border-radius:4px; }
+  #challenge-window .challenge-submit { padding:6px 16px; border:1px solid #337ab7; background:#337ab7; color:#fff; border-radius:4px; cursor:pointer; }
+  #challenge-window .notification-row { min-height:20px; margin-top:8px; font-size:13px; color:#666; }
+</style>
+</head>
+<body>
+  <nav class="navbar">ctf.show mock — 题目板结构与线上 core-beta 主题一致</nav>
+  <div class="tabs" id="tabs"><button class="on">__Web应用安全与防护</button><button>_MISC</button></div>
+
+  <div class="container" id="board">
+    <div class="pt-5">
+      <h3>第一章</h3>
+      <div class="challenges-row row" style="display:flex;flex-wrap:wrap;gap:12px;">
+        <div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button" value="4562"><div><p>Base64编码隐藏</p><span class="challenge-points">100</span></div></button></div>
+        <div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button" value="4563"><div><p>HTTP头注入</p><span class="challenge-points">100</span></div></button></div>
+        <div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button challenge-solved" value="4564"><div><p>Base64多层嵌套解码</p><span class="challenge-points">100</span></div></button></div>
+        <div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button" value="4565"><div><p>HTTPS中间人攻击</p><span class="challenge-points">100</span></div></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testbar">
+    <button id="btn-open-modal" type="button">打开弹窗(challenge 4562)</button>
+    <button id="btn-switch-cat" type="button">模拟切分类(整块板子重渲染)</button>
+  </div>
+
+<script>
+  var MODAL_HTML = function (id, title) {
+    return '<div class="modal-content">' +
+      '<button type="button" class="close">×</button>' +
+      '<div class="nav-tabs"><span class="on">题目</span><span>WriteUp</span><span>解题榜</span></div>' +
+      '<h2 class="challenge-title">' + title + '</h2>' +
+      '<span class="challenge-score">100</span>' +
+      '<p class="challenge-desc">mock 描述文本</p>' +
+      '<div class="notification-row"></div>' +
+      '<div class="submit-row">' +
+        '<input type="hidden" class="challenge-id" value="' + id + '">' +
+        '<input class="challenge-input" placeholder="Flag">' +
+        '<button type="button" class="challenge-submit">提交</button>' +
+      '</div>' +
+    '</div>';
+  };
+
+  // 模拟 Vue：打开弹窗 = 把 modal 节点插入 body（插好后 input.challenge-id 已有值）
+  document.getElementById('btn-open-modal').addEventListener('click', function () {
+    var m = document.createElement('div');
+    m.id = 'challenge-window';
+    m.className = 'modal';
+    m.innerHTML = MODAL_HTML(4562, 'Base64编码隐藏');
+    document.body.appendChild(m);
+    location.hash = '#Base64编码隐藏-4562';
+  });
+
+  // 模拟 Vue：切分类 = 整块板子重渲染（旧节点全丢，无 data-cst）
+  document.getElementById('btn-switch-cat').addEventListener('click', function () {
+    var b = document.getElementById('board');
+    b.innerHTML = '<div class="pt-5"><h3>第二章</h3><div class="challenges-row row" style="display:flex;flex-wrap:wrap;gap:12px;">' +
+      '<div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button" value="4570"><div><p>一句话木马变形</p><span class="challenge-points">100</span></div></button></div>' +
+      '<div class="col-sm-6 col-md-4 col-lg-3"><button class="challenge-button" value="4571"><div><p>反弹shell构造</p><span class="challenge-points">100</span></div></button></div>' +
+      '</div></div>';
+  });
+</script>
+<script src="../ctfshow-tracker.user.js"></script>
+</body>
+</html>

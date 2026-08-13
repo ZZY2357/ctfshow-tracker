@@ -1,0 +1,4 @@
+[    2469ms] [LOG] 2222 true {status: 0, err_info: , data: {"custom_color":"#474751"}} {custom_color: #474751} JSHandle@node @ https://yzf.qq.com/xv/web/static/chat_sdk/yzf_chat.min.js:0
+[    2617ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://ctf.show/login?next=%2Fchallenges%3F:0
+[    3061ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://ctf.show/events:0
+[   15959ms] [LOG] 2222 true {status: 0, err_info: , data: {"custom_color":"#474751"}} {custom_color: #474751} JSHandle@node @ https://yzf.qq.com/xv/web/static/chat_sdk/yzf_chat.min.js:0

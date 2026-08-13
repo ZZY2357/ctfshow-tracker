@@ -1,0 +1,91 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "ctf.show" [ref=e5]
+      - generic [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "VIP" [ref=e9] [cursor=pointer]:
+              - /url: https://vip.ctf.show
+          - listitem [ref=e10]:
+            - link "通关名单" [ref=e11] [cursor=pointer]:
+              - /url: /winner
+          - listitem [ref=e12]:
+            - link "WEB课程" [ref=e13] [cursor=pointer]:
+              - /url: https://ctf-show.feishu.cn/docx/Ek2Ld95t6oRFTHx6sN6cHXpgnHg
+          - listitem [ref=e14]:
+            - link "PWN课程" [ref=e15] [cursor=pointer]:
+              - /url: https://ysynrh77rj.feishu.cn/docx/F2ajdTLZfoYDl7xnwK4cgMOjnze
+          - listitem [ref=e16]:
+            - link "官方QQ群" [ref=e17] [cursor=pointer]:
+              - /url: https://www.bilibili.com/opus/962212230746603523
+          - listitem [ref=e18]:
+            - link "赛事中心" [ref=e19] [cursor=pointer]:
+              - /url: /competitions
+          - listitem [ref=e20]:
+            - link "积分榜" [ref=e21] [cursor=pointer]:
+              - /url: /scoreboard
+          - listitem [ref=e22]:
+            - link "进入靶场" [ref=e23] [cursor=pointer]:
+              - /url: /challenges
+        - list [ref=e24]:
+          - listitem [ref=e25]:
+            - link " 注册" [ref=e26] [cursor=pointer]:
+              - /url: /register
+              - generic: 
+              - generic [ref=e27]:
+                - generic [ref=e28]: 
+                - text: 注册
+          - listitem [ref=e29]:
+            - link " 登录" [ref=e30] [cursor=pointer]:
+              - /url: /login
+              - generic: 
+              - generic [ref=e31]:
+                - generic [ref=e32]: 
+                - text: 登录
+  - main [ref=e33]:
+    - heading "用户登陆" [level=1] [ref=e36]
+    - generic [ref=e39]:
+      - generic [ref=e40]: 强烈建议您加入QQ群，否则部分题目可能无法完成。根据自己的技术需求加入官方群
+      - link "官方群列表" [ref=e41] [cursor=pointer]:
+        - /url: https://www.bilibili.com/read/cv36731636/?jump_opus=1
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - generic [ref=e44]: User Name or Email
+          - textbox "User Name or Email" [ref=e46]
+        - generic [ref=e47]:
+          - generic [ref=e48]: Password
+          - textbox "Password" [ref=e50]
+        - generic [ref=e51]:
+          - link "忘记了密码?" [ref=e53] [cursor=pointer]:
+            - /url: /reset_password
+          - button "提交" [ref=e55] [cursor=pointer]
+  - contentinfo [ref=e56]:
+    - generic [ref=e57]:
+      - link "会员账号使用规范" [ref=e58] [cursor=pointer]:
+        - /url: https://www.ctf.show/against
+      - text: "|"
+      - link "Powered by CTFd" [ref=e59] [cursor=pointer]:
+        - /url: https://ctfd.io
+      - text: "|"
+      - link "陕ICP备20010271号-2" [ref=e60] [cursor=pointer]:
+        - /url: http://beian.miit.gov.cn/
+      - text: "|"
+      - link "陕公网安备 61040202000507号" [ref=e61] [cursor=pointer]:
+        - /url: http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61040202000507
+      - text: "|"
+      - link "版权：ctf.show" [ref=e62] [cursor=pointer]:
+        - /url: https://www.ctf.show
+      - text: "|"
+      - link "论坛：bbs.ctf.show" [ref=e63] [cursor=pointer]:
+        - /url: https://bbs.ctf.show
+      - text: "|"
+      - link "友链：CTFhub" [ref=e64] [cursor=pointer]:
+        - /url: https://www.ctfhub.com
+      - text: "|"
+      - link "攻防世界" [ref=e65] [cursor=pointer]:
+        - /url: https://adworld.xctf.org.cn/
+  - link "联系客服" [ref=e67] [cursor=pointer]:
+    - /url: javascript:;
