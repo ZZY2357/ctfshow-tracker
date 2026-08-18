@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ctf.show 做题追踪
 // @namespace    local.ctfshow-tracker
-// @version      0.2.0
+// @version      0.2.1
 // @description  在本地记录“我”做过哪些 ctf.show 题目：卡片右下角打卡、三态过滤、弹窗内标记、60s 倒计时。数据只存本机 localStorage，与账号已解状态无关。
 // @author       ZZY2357
 // @match        https://ctf.show/challenges*
@@ -31,11 +31,25 @@
     save(d);
     renderAll();
   }
-  function resetAll() {
-    if (!confirm('确定要清空全部本地打卡记录吗？此操作不可撤销。')) return;
+  function openResetConfirm() {
+    var p = document.getElementById('cst-panel');
+    p.querySelector('.cst-reset').style.display = 'none';
+    var inp = p.querySelector('.cst-reset-input');
+    inp.value = '';
+    p.querySelector('.cst-reset-ok').disabled = true;
+    p.querySelector('.cst-reset-confirm').style.display = 'block';
+    inp.focus();
+  }
+  function closeResetConfirm() {
+    var p = document.getElementById('cst-panel');
+    p.querySelector('.cst-reset').style.display = '';
+    p.querySelector('.cst-reset-confirm').style.display = 'none';
+  }
+  function doReset() {
     var d = data();
     d.solved = {};
     save(d);
+    closeResetConfirm();
     renderAll();
   }
 
@@ -58,6 +72,13 @@
       '#cst-panel .cst-count{margin-bottom:6px;color:#555}',
       '#cst-panel .cst-cooldown{display:none;margin-bottom:6px;color:#e67e22;font-weight:600}',
       '#cst-panel .cst-reset{border:none;background:none;color:#e74c3c;font-size:12px;cursor:pointer;padding:0;text-decoration:underline}',
+      '#cst-panel .cst-reset-confirm{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #d0d3d6}',
+      '#cst-panel .cst-reset-hint{margin:0 0 4px;color:#e74c3c;font-size:12px}',
+      '#cst-panel .cst-reset-input{width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid #ccc;border-radius:4px;font-size:12px}',
+      '#cst-panel .cst-reset-actions{display:flex;gap:6px;margin-top:6px}',
+      '#cst-panel .cst-reset-ok{flex:1;padding:4px 0;border:1px solid #e74c3c;background:#e74c3c;color:#fff;border-radius:4px;font-size:12px;cursor:pointer}',
+      '#cst-panel .cst-reset-ok:disabled{background:#f0f0f0;border-color:#ccc;color:#999;cursor:not-allowed}',
+      '#cst-panel .cst-reset-cancel{flex:1;padding:4px 0;border:1px solid #d0d3d6;background:#f7f8fa;border-radius:4px;font-size:12px;cursor:pointer;color:#333}',
       '#challenge-window .cst-btn{margin-left:8px;padding:6px 12px;border-radius:6px;border:1px solid #d0d3d6;background:#f7f8fa;color:#333;cursor:pointer;font-size:14px}',
       '#challenge-window .cst-btn:hover{background:#eef0f2}',
       '#challenge-window .cst-btn.cst-done{background:#2ecc71;border-color:#2ecc71;color:#fff}'
@@ -78,12 +99,29 @@
       '</div>' +
       '<div class="cst-count"></div>' +
       '<div class="cst-cooldown"></div>' +
-      '<button type="button" class="cst-reset">重置记录</button>';
+      '<button type="button" class="cst-reset">重置记录</button>' +
+      '<div class="cst-reset-confirm">' +
+        '<p class="cst-reset-hint">清空全部本地打卡记录，请输入「重置记录」确认：</p>' +
+        '<input type="text" class="cst-reset-input" autocomplete="off" placeholder="重置记录">' +
+        '<div class="cst-reset-actions">' +
+          '<button type="button" class="cst-reset-ok" disabled>确认重置</button>' +
+          '<button type="button" class="cst-reset-cancel">取消</button>' +
+        '</div>' +
+      '</div>';
     document.body.appendChild(p);
     p.querySelectorAll('.cst-filters button').forEach(function (b) {
       b.addEventListener('click', function () { filter = b.dataset.f; renderAll(); });
     });
-    p.querySelector('.cst-reset').addEventListener('click', resetAll);
+    p.querySelector('.cst-reset').addEventListener('click', openResetConfirm);
+    p.querySelector('.cst-reset-ok').addEventListener('click', doReset);
+    p.querySelector('.cst-reset-cancel').addEventListener('click', closeResetConfirm);
+    p.querySelector('.cst-reset-input').addEventListener('input', function () {
+      p.querySelector('.cst-reset-ok').disabled = this.value.trim() !== '重置记录';
+    });
+    p.querySelector('.cst-reset-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !p.querySelector('.cst-reset-ok').disabled) doReset();
+      else if (e.key === 'Escape') closeResetConfirm();
+    });
     return p;
   }
 
