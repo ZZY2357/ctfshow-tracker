@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         ctf.show 做题追踪
 // @namespace    local.ctfshow-tracker
-// @version      0.1.0
-// @description  在本地记录“我”做过哪些 ctf.show 题目：卡片右下角打卡、三态过滤、弹窗内标记。数据只存本机 localStorage，与账号已解状态无关。
+// @version      0.2.0
+// @description  在本地记录“我”做过哪些 ctf.show 题目：卡片右下角打卡、三态过滤、弹窗内标记、60s 倒计时。数据只存本机 localStorage，与账号已解状态无关。
 // @author       ZZY2357
 // @match        https://ctf.show/challenges*
 // @run-at       document-end
@@ -56,6 +56,7 @@
       '#cst-panel .cst-filters button{flex:1;padding:3px 0;border:1px solid #d0d3d6;background:#f7f8fa;border-radius:6px;font-size:12px;cursor:pointer;color:#333}',
       '#cst-panel .cst-filters button.active{background:#2ecc71;border-color:#2ecc71;color:#fff}',
       '#cst-panel .cst-count{margin-bottom:6px;color:#555}',
+      '#cst-panel .cst-cooldown{display:none;margin-bottom:6px;color:#e67e22;font-weight:600}',
       '#cst-panel .cst-reset{border:none;background:none;color:#e74c3c;font-size:12px;cursor:pointer;padding:0;text-decoration:underline}',
       '#challenge-window .cst-btn{margin-left:8px;padding:6px 12px;border-radius:6px;border:1px solid #d0d3d6;background:#f7f8fa;color:#333;cursor:pointer;font-size:14px}',
       '#challenge-window .cst-btn:hover{background:#eef0f2}',
@@ -76,6 +77,7 @@
       Object.keys(FILTERS).map(function (k) { return '<button type="button" data-f="' + k + '">' + FILTERS[k] + '</button>'; }).join('') +
       '</div>' +
       '<div class="cst-count"></div>' +
+      '<div class="cst-cooldown"></div>' +
       '<button type="button" class="cst-reset">重置记录</button>';
     document.body.appendChild(p);
     p.querySelectorAll('.cst-filters button').forEach(function (b) {
@@ -132,6 +134,22 @@
     btn.className = 'cst-btn' + (done ? ' cst-done' : '');
   }
 
+  // ---------- 距上次打卡满 60s 的倒计时（面板一行，到点自动消失） ----------
+  var COOLDOWN_MS = 60 * 1000;
+  function lastDoneTs() {
+    var s = data().solved, max = 0;
+    for (var k in s) { if (s[k] > max) max = s[k]; }
+    return max;
+  }
+  function renderCooldown() {
+    var el = document.querySelector('#cst-panel .cst-cooldown');
+    if (!el) return;
+    var remain = COOLDOWN_MS - (Date.now() - lastDoneTs());
+    if (remain <= 0) { el.style.display = 'none'; el.textContent = ''; return; } // 已满 60s 或从未打卡
+    el.style.display = 'block';
+    el.textContent = '距上次打卡满 60s 还剩 ' + Math.ceil(remain / 1000) + 's';
+  }
+
   // ---------- 全量重刷：chip / 过滤 / 计数 / 弹窗 / 面板态 ----------
   function cards() {
     return Array.prototype.slice.call(document.querySelectorAll('button.challenge-button[value]'));
@@ -153,6 +171,7 @@
     if (p) p.querySelectorAll('.cst-filters button').forEach(function (b) {
       b.classList.toggle('active', b.dataset.f === filter);
     });
+    renderCooldown();
   }
 
   // ---------- 启动：Vue 切分类会整体重渲染板子，必须 MutationObserver ----------
@@ -166,6 +185,8 @@
     }).observe(document.body, { childList: true, subtree: true });
     // 弹窗打开时 URL hash 变为 #题名-id
     window.addEventListener('hashchange', function () { setTimeout(renderAll, 100); });
+    // 倒计时每秒刷新一次（无需依赖 DOM 变动）
+    setInterval(renderCooldown, 250);
   }
 
   if (document.body) boot();
